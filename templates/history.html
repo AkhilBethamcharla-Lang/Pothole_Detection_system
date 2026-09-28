@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Detection History
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for(
+            'static',
+            filename='style.css'
+        ) }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🚧 Pothole AI
+    </div>
+
+    <div class="nav-links">
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/history">
+            History
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- HISTORY -->
+
+<section class="history-section">
+
+
+    <h1>
+        📊 Detection History
+    </h1>
+
+
+    {% if records %}
+
+
+    <div class="table-container">
+
+
+        <table>
+
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Image
+                    </th>
+
+                    <th>
+                        Potholes
+                    </th>
+
+                    <th>
+                        Confidence
+                    </th>
+
+                    <th>
+                        Date & Time
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+
+                {% for record in records %}
+
+
+                <tr>
+
+                    <td>
+                        {{ record[0] }}
+                    </td>
+
+
+                    <td>
+
+                        {{ record[1] }}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="pothole-number">
+
+                            {{ record[2] }}
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        {{ record[3] }}%
+
+                    </td>
+
+
+                    <td>
+
+                        {{ record[4] }}
+
+                    </td>
+
+                </tr>
+
+
+                {% endfor %}
+
+
+            </tbody>
+
+
+        </table>
+
+
+    </div>
+
+
+    {% else %}
+
+
+        <div class="empty-history">
+
+            <h2>
+                No detection history yet
+            </h2>
+
+            <p>
+                Upload a road image to start detecting potholes.
+            </p>
+
+            <br>
+
+            <a
+                href="/"
+                class="start-btn"
+            >
+
+                Start Detection
+
+            </a>
+
+        </div>
+
+
+    {% endif %}
+
+
+</section>
+
+
+<footer>
+
+    <p>
+        © 2026 AI-Based Pothole Detection System
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

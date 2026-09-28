@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['pothole']
+
+roboflow:
+  workspace: akhil-bethamcharla
+  project: pathhole-kfaje-giaph
+  version: 1
+  license: CC BY 4.0
+  url: https://app.roboflow.com/akhil-bethamcharla/pathhole-kfaje-giaph/1

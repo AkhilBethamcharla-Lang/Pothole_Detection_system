@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pothole Detection Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <div class="logo">
+            🚧 Pothole AI
+        </div>
+
+        <div class="nav-links">
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/history">
+                History
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Result Section -->
+    <section class="result-section">
+
+        <div class="result-box">
+
+            <h1>
+                🚧 Detection Result
+            </h1>
+
+
+            <!-- Detected Image -->
+            <div class="result-image-container">
+
+                <img
+                    src="{{ url_for('static', filename='results/' + image_path) }}"
+                    alt="Pothole Detection Result"
+                    class="result-image"
+                >
+
+            </div>
+
+
+            <!-- Pothole Count -->
+            <div class="result-stat">
+
+                🚧
+
+                <strong>
+                    Potholes Detected:
+                </strong>
+
+                {{ potholes }}
+
+            </div>
+
+
+            <!-- Confidence -->
+            <div class="result-stat">
+
+                🎯
+
+                <strong>
+                    Average Confidence:
+                </strong>
+
+                {{ confidence }}%
+
+            </div>
+
+
+            <!-- Detection Message -->
+
+            {% if potholes > 0 %}
+
+                <div class="warning-message">
+
+                    ⚠️ Potholes were detected
+                    in this road image.
+
+                </div>
+
+            {% else %}
+
+                <div class="success-message">
+
+                    ✅ No potholes detected
+                    in this road image.
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- Buttons -->
+
+            <div class="result-buttons">
+
+                <a
+                    href="/"
+                    class="start-btn"
+                >
+                    🔄 Detect Another Image
+                </a>
+
+
+                <a
+                    href="/history"
+                    class="history-btn"
+                >
+                    📊 View History
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            © 2026 AI-Based Pothole Detection System
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

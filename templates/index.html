@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pothole Detection System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">🚧 Pothole AI</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#detection">Detection</a>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>AI-Based Pothole Detection</h1>
+
+            <p>
+                Detect potholes automatically using
+                Artificial Intelligence and Computer Vision.
+            </p>
+
+            <a href="#detection" class="start-btn">
+                Start Detection
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <h2>About the Project</h2>
+
+        <p>
+            This system uses a YOLO-based object detection model
+            to identify potholes in road images. Upload an image
+            of a road and the system will detect potholes and
+            display the detected areas.
+        </p>
+
+        <div class="features">
+
+            <div class="feature-card">
+                <div class="icon">🤖</div>
+                <h3>AI Detection</h3>
+                <p>
+                    Uses YOLO object detection to identify potholes.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📷</div>
+                <h3>Image Analysis</h3>
+                <p>
+                    Upload a road image and analyze it automatically.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="icon">📊</div>
+                <h3>Detection Results</h3>
+                <p>
+                    View the number of detected potholes and confidence.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Detection Section -->
+    <section class="detection" id="detection">
+
+        <div class="detection-box">
+
+            <h2>Detect Potholes</h2>
+
+            <p>
+                Upload a road image to detect potholes.
+            </p>
+
+            <form action="/detect" method="POST" enctype="multipart/form-data">
+
+                <div class="upload-area">
+
+                    <label for="image">
+                        📁 Choose Road Image
+                    </label>
+
+                    <input
+                        type="file"
+                        id="image"
+                        name="image"
+                        accept="image/*"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="detect-btn">
+                    🔍 Detect Potholes
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 Pothole Detection System | AI & Computer Vision
+        </p>
+
+    </footer>
+
+</body>
+</html>
